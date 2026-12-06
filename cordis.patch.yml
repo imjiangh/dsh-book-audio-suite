@@ -1,0 +1,4 @@
+- insert:
+    - id: bookaudio-suite
+      name: 'dsh-book-audio-suite'
+      config: {}
