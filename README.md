@@ -16,10 +16,10 @@
 
 ```bash
 # 在 DSH 的插件页「安装 bundle」里填：
-github:你的用户名/dsh-book-audio-suite
+github:imjiangh/dsh-book-audio-suite
 
 # 或者命令行：
-dsh plugin add github:你的用户名/dsh-book-audio-suite
+dsh plugin add github:imjiangh/dsh-book-audio-suite
 ```
 
 装好后找到包目录（`~/.dsh/profiles/<profile>/node_modules/dsh-book-audio-suite`），运行一次 `./setup.sh` 装 Python 环境。
