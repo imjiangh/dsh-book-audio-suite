@@ -26,7 +26,7 @@ dsh plugin add github:imjiangh/dsh-book-audio-suite
 
 ### 方式二：下载 Release zip
 
-1. 下载 Release 里的 `dsh-book-audio-suite-*.zip` 并解压。
+1. 在 Releases 页下载 `dsh-book-audio-suite-*.zip` 并解压；没有附件时，下载 tag `v0.1.0` 的 **Source code (zip)** 也一样（内容完整）。
 2. 在终端运行：
 
    ```bash
