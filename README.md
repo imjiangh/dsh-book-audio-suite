@@ -52,6 +52,18 @@ dsh plugin add github:imjiangh/dsh-book-audio-suite
 - 每页一段 mp3，按 PDF 页码命名：`005.mp3`；拼版为 `003a.mp3` / `003b.mp3`。
 - `timeline.csv`、`report.json`、`preview.jpg` 同目录。
 
+## 没有 DSH 的独立版
+
+仓库里的 `standalone/` 是同一套能力的**独立本地版**，不需要 DSH：
+
+```bash
+cd standalone
+./setup.sh
+./start.sh
+```
+
+浏览器打开 `http://127.0.0.1:8787` 使用。详见 `standalone/README.md`。
+
 ## 环境变量（可选）
 
 | 变量 | 作用 |

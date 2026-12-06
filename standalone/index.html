@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>绘本切分工作台</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot">🎧</span><div><b>绘本切分工作台</b><small id="subtitle">上传 PDF 与音频，自动按页对齐</small></div></div>
+    <div class="spacer"></div>
+    <button id="openBtn" class="ghost" disabled>打开目录</button>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="sec-label">输入区</div>
+      <div class="upload-row">
+        <input id="pdfInput" type="file" accept=".pdf" hidden />
+        <input id="audioInput" type="file" accept=".mp3,.m4a,.wav,.aac,.flac" hidden />
+        <button class="upload" id="pdfBtn"><span>📄</span><em id="pdfName">上传 PDF</em></button>
+        <button class="upload" id="audioBtn"><span>🎵</span><em id="audioName">上传音频</em></button>
+      </div>
+      <div class="match-row">
+        <button id="splitBtn" class="primary" disabled>开始匹配</button>
+        <div class="hint" id="matchHint">先上传 PDF 和音频</div>
+        <div class="spacer"></div>
+        <button id="undoBtn" disabled>撤销</button>
+      </div>
+    </section>
+
+    <section class="sec" id="editSec" hidden>
+      <div class="sec-label">编辑区</div>
+      <div class="pages" id="pages"></div>
+      <div class="card text-card">
+        <div class="card-head"><b>识别的 MP3 文字</b><span class="spacer"></span><button id="editTextBtn">编辑文字切分</button></div>
+        <div id="textBody" class="text-body"></div>
+      </div>
+      <div class="card track-card">
+        <div class="card-head"><b>音轨</b><span class="hint">拖动页间竖线微调切点，松手自动保存</span></div>
+        <div id="track" class="track"></div>
+      </div>
+      <div class="card" id="controls"></div>
+    </section>
+
+    <section class="sec" id="outSec" hidden>
+      <div class="sec-label">音频输出设置</div>
+      <div class="card out-card">
+        <div class="field"><label>输出格式</label>
+          <select id="format">
+            <option value="mp3-192">MP3 · 192kbps</option>
+            <option value="mp3-320">MP3 · 320kbps</option>
+            <option value="wav">WAV · 无损</option>
+          </select>
+        </div>
+        <div class="field grow"><label>输出目录（下次匹配使用）</label><input id="outRoot" placeholder="默认放到桌面的「绘本切分输出」" /></div>
+        <button id="exportBtn" class="primary">按此格式导出</button>
+      </div>
+      <div class="hint" id="exportHint"></div>
+    </section>
+  </main>
+
+  <div id="progress" class="progress hidden">
+    <div class="prow"><b id="pTitle">正在识别并对齐…</b><span id="pTime"></span></div>
+    <div class="pbar"><i id="pBar"></i></div>
+    <div class="pnote">正在转写、对齐并切分，请稍候…</div>
+  </div>
+
+  <div id="zoom" class="zoom hidden">
+    <div class="zoom-bar">
+      <button id="zoomOut">−</button><span id="zoomPct">100%</span><button id="zoomIn">+</button>
+      <button id="zoomClose">关闭</button>
+    </div>
+    <div class="zoom-stage"><img id="zoomImg" alt="" /></div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
